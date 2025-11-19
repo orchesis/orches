@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.anthropic.com/mcp/2024-06-01/schema.json",
+  "version": "2024-06-01",
+  "servers": [
+    {
+      "id": "filesystem",
+      "type": "filesystem",
+      "allow": [
+        "{{rootDir}}/**"
+      ]
+    },
+    {
+      "id": "shell",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": [
+        "-lc"
+      ],
+      "workingDirectory": "{{rootDir}}"
+    }
+  ],
+  "env": {
+    "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+  },
+  "notes": "根据需要添加更多 MCP server，如 http/git/sql。{{rootDir}} 会由脚本替换为实际工作区。"
+}
+

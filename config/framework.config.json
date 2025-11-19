@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "defaultRoot": "./workspace_temp",
+  "directories": [
+    "documents",
+    "datasets",
+    "reports",
+    "artifacts",
+    "databases",
+    "configs",
+    "scripts",
+    "logs",
+    "cache",
+    "state"
+  ],
+  "statusFile": "state/run-state.json",
+  "defaultProviders": ["claude-code"],
+  "providers": {
+    "claude-code": {
+      "type": "claude",
+      "runner": "cli",
+      "commandTemplate": "claude-code headless --workspace {{rootDir}} --input {{documents}} --output {{artifacts}} --mcp {{mcpConfig}} --allow-all",
+      "envFile": "./automation_framework/config/claude.env.example",
+      "mcpConfig": "./automation_framework/config/mcp/claude.mcp.example.json",
+      "notes": "将 commandTemplate 替换为真实的 Claude Code headless 调用命令；脚本会把 {{}} 占位符替换为实际目录。"
+    },
+    "openai-gpt": {
+      "type": "openai",
+      "runner": "api",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-4.1",
+      "envVar": "OPENAI_API_KEY",
+      "systemPrompt": "You are an autonomous engineer that can operate on behalf of the user.",
+      "userPrompt": "请阅读 {{documents}} 和 {{datasets}}，产出一份任务报告，并将关键结果写入 {{reports}}。",
+      "temperature": 0.2,
+      "extraPayload": {
+        "max_tokens": 800
+      },
+      "callApiWhenKeyPresent": false
+    },
+    "deepseek": {
+      "type": "deepseek",
+      "runner": "api",
+      "endpoint": "https://api.deepseek.com/v1/chat/completions",
+      "model": "deepseek-coder",
+      "envVar": "DEEPSEEK_API_KEY",
+      "userPrompt": "请使用 {{scripts}} 与 {{datasets}} 的内容，输出详细的任务执行计划与代码片段。",
+      "temperature": 0.1,
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer ",
+      "callApiWhenKeyPresent": false
+    }
+  }
+}
+
